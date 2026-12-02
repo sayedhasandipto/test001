@@ -11,7 +11,7 @@ export const profile = {
   heroRole: "Full-Stack Developer / Creative Engineer",
   heroSupport:
     "I build digital experiences at the intersection of code & creativity.",
-  email: "hello@example.com",
+  email: "sayedhasandipto@gmail.com",
   availability: "Available for select projects and full-time roles",
 } as const;
 
@@ -53,16 +53,16 @@ export type SocialLink = {
 
 export const socialLinks: SocialLink[] = [
   { id: "email", label: "Email", href: `mailto:${profile.email}` },
-  { id: "github", label: "GitHub", href: "https://github.com/your-username" },
+  { id: "github", label: "GitHub", href: "https://github.com/sayedhasandipto" },
   {
     id: "linkedin",
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/your-username",
+    href: "https://www.linkedin.com/in/sayedhasandipto",
   },
   {
     id: "facebook",
     label: "Facebook",
-    href: "https://www.facebook.com/your-username",
+    href: "https://www.facebook.com/SayedHasanDipto25",
   },
 ];
 
@@ -95,7 +95,7 @@ export const projects: Project[] = [
       "Replace with a short description of the problem this project solves, the part you built, and the result you can honestly claim.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
     liveUrl: "https://example.com",
-    repoUrl: "https://github.com/your-username/project-one",
+    repoUrl: "https://github.com/sayedhasandipto/project-one",
     size: "feature",
     kicker: "Featured case study",
   },

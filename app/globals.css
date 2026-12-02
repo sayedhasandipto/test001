@@ -1,0 +1,97 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-void: #09090f;
+  --color-navy: #14172b;
+  --color-violet: #8857ff;
+  --color-lime: #d7ff64;
+  --color-cyan: #55e6ff;
+  --color-coral: #ff786b;
+  --color-soft: #f4f1fa;
+  --color-silver: #9696aa;
+  --color-glass: #202034;
+
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-instrument), ui-serif, Georgia, serif;
+
+  --animate-orbit: orbit 28s linear infinite;
+
+  @keyframes orbit {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+@utility atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(60% 45% at 85% 8%, rgb(136 87 255 / 0.24), transparent 70%),
+    radial-gradient(45% 40% at 0% 88%, rgb(20 23 43 / 0.95), transparent 70%),
+    radial-gradient(40% 30% at 50% 55%, rgb(136 87 255 / 0.08), transparent 70%);
+}
+
+@utility grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@utility glass-panel {
+  background-color: rgb(32 32 52 / 0.55);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-void);
+    color: var(--color-soft);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 4px;
+    border-radius: 8px;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-violet) 40%, transparent);
+    color: var(--color-soft);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.custom-cursor-active,
+  html.custom-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-orbit,
+  .animate-ping,
+  .animate-bounce,
+  .animate-pulse {
+    animation: none !important;
+  }
+}

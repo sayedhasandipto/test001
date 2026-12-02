@@ -6,26 +6,26 @@ import {
   useReducedMotion,
   useSpring,
   useTransform,
-  type MotionValue,
 } from 'motion/react'
-import { useRef, type PointerEvent } from 'react'
-import { ChromeOrb } from '@/components/site/chrome-orb'
+import { type PointerEvent, useRef } from 'react'
 import { PortraitFrame } from '@/components/site/portrait-frame'
 
 export function HeroVisual() {
   const ref = useRef<HTMLDivElement>(null)
   const rawX = useMotionValue(0)
   const rawY = useMotionValue(0)
-  const pointerX = useSpring(rawX, { stiffness: 90, damping: 20 })
-  const pointerY = useSpring(rawY, { stiffness: 90, damping: 20 })
+  const pointerX = useSpring(rawX, { stiffness: 75, damping: 20 })
+  const pointerY = useSpring(rawY, { stiffness: 75, damping: 20 })
   const reduceMotion = useReducedMotion()
 
-  const portraitX = useTransform(pointerX, [-1, 1], [-12, 12])
-  const portraitY = useTransform(pointerY, [-1, 1], [-10, 10])
-  const orbX = useTransform(pointerX, [-1, 1], [22, -22])
-  const orbY = useTransform(pointerY, [-1, 1], [18, -18])
-  const noteX = useTransform(pointerX, [-1, 1], [-28, 28])
-  const noteY = useTransform(pointerY, [-1, 1], [-20, 20])
+  const rotateY = useTransform(pointerX, [-1, 1], [-5, 5])
+  const rotateX = useTransform(pointerY, [-1, 1], [5, -5])
+  const portraitX = useTransform(pointerX, [-1, 1], [-8, 8])
+  const portraitY = useTransform(pointerY, [-1, 1], [-6, 6])
+  const frameX = useTransform(pointerX, [-1, 1], [10, -10])
+  const frameY = useTransform(pointerY, [-1, 1], [8, -8])
+  const hudX = useTransform(pointerX, [-1, 1], [-14, 14])
+  const hudY = useTransform(pointerY, [-1, 1], [-10, 10])
 
   function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
     const element = ref.current
@@ -45,64 +45,128 @@ export function HeroVisual() {
       ref={ref}
       onPointerMove={handlePointerMove}
       onPointerLeave={resetPointer}
-      className="relative mx-auto aspect-[4/5] w-full max-w-md lg:max-w-none"
+      style={{ perspective: 1200 }}
+      className="relative mx-auto aspect-[4/4.6] w-full max-w-[26rem] select-none sm:max-w-[29.5rem] lg:max-w-[31rem]"
     >
-      <div aria-hidden="true" className="absolute inset-[8%] rounded-[3rem] bg-violet/30 blur-[100px]" />
-
+      {/* Multi-tone Ambient Sculptural Glow */}
       <div
         aria-hidden="true"
-        className="absolute left-1/2 top-1/2 size-[110%] -translate-x-1/2 -translate-y-1/2 animate-orbit rounded-full border border-dashed border-soft/15"
-        style={{ animationDuration: '44s' }}
+        className="pointer-events-none absolute inset-[8%] rounded-[3rem] opacity-40 blur-[110px]"
+        style={{
+          background:
+            'radial-gradient(circle at 30% 25%, rgba(34,211,238,0.28), transparent 55%), radial-gradient(circle at 75% 75%, rgba(192,132,252,0.34), transparent 60%)',
+        }}
       />
 
-      <motion.div style={{ x: portraitX, y: portraitY }} className="absolute inset-x-[10%] inset-y-[6%]">
-        <PortraitFrame priority className="size-full" />
-      </motion.div>
-
-      <motion.div aria-hidden="true" style={{ x: orbX, y: orbY }} className="absolute -bottom-4 -left-2 size-36 sm:size-48">
-        <ChromeOrb />
-      </motion.div>
-
-      <Annotation style={{ x: noteX, y: noteY }} className="absolute right-0 top-[8%]">
-        <p>Fig. 01 / Portrait</p>
-        <p className="text-lime">Sys / Online</p>
-      </Annotation>
-
-      <Annotation style={{ x: noteX, y: noteY }} className="absolute left-0 top-[46%] hidden sm:block">
-        <p>X 0.48 / Y 0.72</p>
-      </Annotation>
-
-      <div
+      {/* Architectural Rounded-Rectangle Blueprint Frame + Traveling Perimeter Light Beam */}
+      <motion.div
         aria-hidden="true"
-        className="glass-panel absolute right-[-4%] top-[70%] hidden rounded-2xl p-4 font-mono text-[11px] leading-relaxed text-silver sm:block"
+        style={reduceMotion ? undefined : { x: frameX, y: frameY }}
+        className="pointer-events-none absolute inset-0 z-0"
+      >
+        <svg viewBox="0 0 400 460" className="size-full overflow-visible">
+          <defs>
+            <linearGradient id="hero-beam-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#22d3ee" stopOpacity="0" />
+              <stop offset="45%" stopColor="#22d3ee" stopOpacity="1" />
+              <stop offset="75%" stopColor="#c084fc" stopOpacity="1" />
+              <stop offset="100%" stopColor="#a3e635" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+
+          {/* Outer subtle offset blueprint outline */}
+          <rect
+            x="22"
+            y="14"
+            width="356"
+            height="432"
+            rx="44"
+            fill="none"
+            stroke="rgba(255,255,255,0.1)"
+            strokeWidth="1"
+            strokeDasharray="4 6"
+          />
+
+          {/* Flowing light beam tracing the exact rounded-rectangle silhouette */}
+          <motion.rect
+            x="22"
+            y="14"
+            width="356"
+            height="432"
+            rx="44"
+            fill="none"
+            stroke="url(#hero-beam-grad)"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeDasharray="190 1320"
+            animate={reduceMotion ? undefined : { strokeDashoffset: [0, -1510] }}
+            transition={{ duration: 7.5, repeat: Infinity, ease: 'linear' }}
+            style={{ filter: 'drop-shadow(0 0 8px rgba(34,211,238,0.65))' }}
+          />
+
+          {/* Precision Corner Viewfinder Crosshairs */}
+          <g stroke="rgba(255,255,255,0.3)" strokeWidth="1" strokeLinecap="round">
+            <line x1="10" y1="22" x2="10" y2="34" />
+            <line x1="4" y1="28" x2="16" y2="28" />
+
+            <line x1="390" y1="426" x2="390" y2="438" />
+            <line x1="384" y1="432" x2="396" y2="432" />
+          </g>
+        </svg>
+      </motion.div>
+
+      {/* 3D-Tilting Portrait Sculpture Frame */}
+      <motion.div
+        style={
+          reduceMotion
+            ? undefined
+            : {
+                x: portraitX,
+                y: portraitY,
+                rotateX,
+                rotateY,
+                transformStyle: 'preserve-3d',
+              }
+        }
+        className="relative z-10 size-full px-[10%] py-[6.5%]"
+      >
+        <div className="relative size-full overflow-hidden rounded-[2.5rem] border border-white/15 shadow-[0_32px_90px_-20px_rgba(0,0,0,0.9)]">
+          <PortraitFrame priority className="size-full rounded-none border-0" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-[2.5rem] ring-1 ring-inset ring-white/15"
+          />
+        </div>
+      </motion.div>
+
+      {/* Clean Top-Right Corner Architectural Tag */}
+      <motion.div
+        aria-hidden="true"
+        style={reduceMotion ? undefined : { x: hudX, y: hudY }}
+        className="glass-panel pointer-events-none absolute -right-2 top-[7%] z-20 rounded-2xl border border-white/15 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-300 shadow-xl"
+      >
+        <p className="text-slate-400">Fig. 01 / Portrait</p>
+        <p className="mt-0.5 text-[#a3e635]">Sys / Online</p>
+      </motion.div>
+
+      {/* Clean Bottom-Right Code Signature HUD */}
+      <motion.div
+        aria-hidden="true"
+        style={reduceMotion ? undefined : { x: hudX, y: hudY }}
+        className="glass-panel pointer-events-none absolute -bottom-3 -right-2 z-20 hidden rounded-2xl border border-white/15 px-4 py-3 font-mono text-[10px] leading-relaxed text-slate-400 shadow-2xl sm:block"
       >
         <p>
-          <span className="text-cyan">const</span> engineer = {'{'}
+          <span className="text-[#22d3ee]">const</span> engineer = {'{'}
         </p>
-        <p className="pl-4">role: &quot;creative engineer&quot;,</p>
-        <p className="pl-4">
-          focus: [&quot;frontend&quot;, &quot;ai&quot;],
+        <p className="pl-3">
+          role: <span className="text-slate-200">&quot;creative engineer&quot;</span>,
+        </p>
+        <p className="pl-3">
+          focus: [<span className="text-[#c084fc]">&quot;frontend&quot;</span>,{' '}
+          <span className="text-[#a3e635]">&quot;ai&quot;</span>],
         </p>
         <p>{'};'}</p>
-      </div>
+      </motion.div>
     </div>
-  )
-}
-
-type AnnotationProps = {
-  children: React.ReactNode
-  className: string
-  style: { x: MotionValue<number>; y: MotionValue<number> }
-}
-
-function Annotation({ children, className, style }: AnnotationProps) {
-  return (
-    <motion.div
-      aria-hidden="true"
-      style={style}
-      className={`${className} glass-panel rounded-2xl px-4 py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-silver`}
-    >
-      {children}
-    </motion.div>
   )
 }

@@ -1,11 +1,11 @@
-// All editable portfolio content for Sayed Hasan Dipto lives here. Replace placeholders with your real details.
+// All editable NEXUS content lives here. Replace placeholders with your real details.
 
 export type Tone = "cyan" | "violet" | "lime" | "coral" | "silver";
 
 export const profile = {
   name: "Sayed Hasan Dipto",
   initials: "SD",
-  brand: "SAYED DIPTO",
+  brand: "NEXUS",
   brandLine: "Where Human Creativity Meets Digital Engineering.",
   role: "Full-Stack Developer | Frontend Engineer | AI Engineering Enthusiast",
   heroRole: "Full-Stack Developer / Creative Engineer",
@@ -95,7 +95,7 @@ export const projects: Project[] = [
       "Replace with a short description of the problem this project solves, the part you built, and the result you can honestly claim.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS"],
     liveUrl: "https://example.com",
-    repoUrl: "https://github.com/sayedhasandipto/project-one",
+    repoUrl: "https://github.com/your-username/project-one",
     size: "feature",
     kicker: "Featured case study",
   },

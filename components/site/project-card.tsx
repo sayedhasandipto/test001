@@ -229,7 +229,7 @@ export function ProjectVisual({
           <span className="size-2 rounded-full bg-white/10" />
         </div>
         <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-400">
-          nexus://{project.title.toLowerCase().replace(/\s+/g, '-')}
+          app://{project.title.toLowerCase().replace(/\s+/g, '-')}
         </span>
         <span className="font-mono text-[10px]" style={{ color: accent }}>
           LIVE

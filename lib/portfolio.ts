@@ -1,11 +1,11 @@
-// All editable NEXUS content lives here. Replace placeholders with your real details.
+// All editable portfolio content for Sayed Hasan Dipto lives here. Replace placeholders with your real details.
 
 export type Tone = "cyan" | "violet" | "lime" | "coral" | "silver";
 
 export const profile = {
   name: "Sayed Hasan Dipto",
   initials: "SD",
-  brand: "NEXUS",
+  brand: "SAYED DIPTO",
   brandLine: "Where Human Creativity Meets Digital Engineering.",
   role: "Full-Stack Developer | Frontend Engineer | AI Engineering Enthusiast",
   heroRole: "Full-Stack Developer / Creative Engineer",

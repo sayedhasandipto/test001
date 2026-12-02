@@ -19,32 +19,18 @@ const instrumentSerif = Instrument_Serif({
 })
 
 export const metadata: Metadata = {
-  title: 'NEXUS | Sayed Hasan Dipto, Full-Stack Developer & Frontend AI Engineer',
+  title: 'Sayed Hasan Dipto | Full-Stack Developer & Frontend AI Engineer',
   description:
-    'NEXUS, the personal digital universe of Sayed Hasan Dipto: full-stack development, frontend engineering, and AI-powered experiments.',
+    'Personal portfolio of Sayed Hasan Dipto: full-stack development, frontend engineering, and AI-powered applications.',
   authors: [{ name: 'Sayed Hasan Dipto' }],
-  keywords: ['Full-Stack Developer', 'Frontend Engineer', 'AI Engineer', 'Next.js', 'React', 'TypeScript'],
+  keywords: ['Sayed Hasan Dipto', 'Full-Stack Developer', 'Frontend Engineer', 'AI Engineer', 'Next.js', 'React', 'TypeScript'],
   openGraph: {
-    title: 'NEXUS | Sayed Hasan Dipto',
+    title: 'Sayed Hasan Dipto | Portfolio',
     description: 'Where human creativity meets digital engineering.',
     type: 'website',
   },
   icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
+    icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
   },
 }
 

@@ -6,7 +6,7 @@ import { useState } from 'react'
 import { Magnetic } from '@/components/motion/magnetic'
 import { ScrollProgress } from '@/components/motion/scroll-progress'
 import { NexusMark } from '@/components/site/nexus-mark'
-import { navigationItems } from '@/lib/portfolio'
+import { navigationItems, profile } from '@/lib/portfolio'
 import { cn } from '@/lib/styles'
 import { useActiveSection } from '@/lib/use-active-section'
 
@@ -26,7 +26,7 @@ export function SiteHeader() {
           className="flex items-center gap-3 rounded-full text-soft"
         >
           <NexusMark />
-          <span className="hidden font-sans text-sm font-semibold tracking-[0.2em] sm:block">NEXUS</span>
+          <span className="hidden font-sans text-sm font-semibold tracking-[0.2em] sm:block">{profile.brand}</span>
         </a>
 
         <nav aria-label="Primary" className="hidden md:block">

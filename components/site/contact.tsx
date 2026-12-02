@@ -72,7 +72,7 @@ export function Contact() {
 
   function buildMailtoUrl() {
     const subject = encodeURIComponent(
-      `[NEXUS] ${activeTopic.label}${senderName.trim() ? ` — from ${senderName.trim()}` : ''}`,
+      `[Portfolio] ${activeTopic.label}${senderName.trim() ? ` — from ${senderName.trim()}` : ''}`,
     )
     const bodyLines = [
       `Topic: ${activeTopic.label}`,
@@ -546,7 +546,7 @@ function SignalBeacon({ color, reduceMotion }: { color: string; reduceMotion: bo
           }}
         >
           <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.2em]" style={{ color }}>
-            NEXUS
+            {profile.initials}
           </span>
         </div>
       </motion.div>
